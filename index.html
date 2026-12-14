@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amirhesam Shop</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07130f;color:white;font-family:Tahoma,Arial}
+header{padding:22px;text-align:center;background:#101f17;border-bottom:2px solid #d6b65d}
+.logo{font-size:27px;font-weight:bold;color:#e8c66a}
+header p{font-size:11px;letter-spacing:4px}
+.hero{padding:90px 20px;text-align:center;background:linear-gradient(#00150c99,#00150cdd),url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?w=1400') center/cover}
+.hero h1{font-size:40px;color:#e8c66a}
+.hero p{line-height:2}
+.btn{display:inline-block;background:#e8c66a;color:#111;padding:13px 25px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+section{padding:35px 5%}
+h2{text-align:center;color:#e8c66a}
+.categories,.products{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.category,.product{background:#14271d;border:1px solid #34523d;border-radius:12px;padding:22px;text-align:center}
+.category{font-size:19px;cursor:pointer}
+.category span{display:block;font-size:42px;margin-bottom:12px}
+.product img{width:100%;height:145px;object-fit:cover;border-radius:8px}
+.product h3{font-size:14px}
+.product button{background:#e8c66a;border:0;padding:9px 14px;border-radius:6px}
+.pack{background:#10241a;text-align:center;padding:35px}
+footer{text-align:center;padding:30px;background:#030b07;color:#aaa}
+@media(max-width:650px){.categories,.products{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">AMIRHESAM SHOP</div>
+<p>FOOTBALL STORE</p>
+</header>
+
+<div class="hero">
+<h1>دنیای فوتبال اینجاست!</h1>
+<p>به فروشگاه تخصصی محصولات فوتبالی خوش آمدید.</p>
+<a href="#products" class="btn">مشاهده محصولات</a>
+</div>
+
+<section>
+<h2>دسته‌بندی محصولات</h2>
+<div class="categories">
+<div class="category" onclick="show('لباس')"><span>👕</span>لباس فوتبال</div>
+<div class="category" onclick="show('کفش')"><span>👟</span>کفش فوتبال</div>
+<div class="category" onclick="show('جام')"><span>🏆</span>جام و کاپ</div>
+<div class="category" onclick="show('پک')"><span>🎁</span>پک‌های کیمدی</div>
+</div>
+</section>
+
+<section id="products">
+<h2>محصولات فروشگاه</h2>
+<div class="products" id="list"></div>
+</section>
+
+<div class="pack">
+<h2>Kimdi Football 2027</h2>
+<p>پک‌های ویژه فوتبال ۲۰۲۷</p>
+<h3>⭐ CHAMPS | ICONS | MASTERS</h3>
+</div>
+
+<footer>
+<h3 style="color:#e8c66a">AMIRHESAM SHOP</h3>
+فروشگاه تخصصی فوتبال ⚽
+</footer>
+
+<script>
+const data=[
+['لباس','👕','لباس فوتبال تیم‌ها'],
+['لباس','⚽','لباس هواداری'],
+['کفش','👟','کفش فوتبال'],
+['کفش','🥾','کفش تمرین'],
+['جام','🏆','جام قهرمانی'],
+['جام','🥇','کاپ فوتبال'],
+['پک','🎁','Kimdi Football 2027'],
+['پک','⭐','پک ویژه کلکسیونی']
+];
+function show(type='همه'){
+let items=type==='همه'?data:data.filter(x=>x[0]===type);
+document.getElementById('list').innerHTML=items.map(x=>`
+<div class="product">
+<div style="font-size:65px;padding:15px">${x[1]}</div>
+<h3>${x[2]}</h3>
+<button onclick="alert('این محصول به‌زودی موجود می‌شود!')">مشاهده محصول</button>
+</div>`).join('');
+}
+show();
+</script>
+</body>
+</html>
